@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section text-center py-5" style="background-color: #28a745; color: white; border-radius: 15px; margin: 20px;">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Welcome to TTSET GLOBAL LTD</h1>
+        <h2 class="h4 mb-4">Internship Application System</h2>
+        <p class="lead mb-4">Apply for exciting internship opportunities and manage your applications online.</p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-warning btn-lg px-4" style="border-radius: 25px; font-weight: bold; background-color: #ffc107; border-color: #ffc107;">Get Started</a>
+            <a href="{% url 'apply' %}" class="btn btn-light btn-lg px-4 ms-3" style="border-radius: 25px; font-weight: bold; border-color: rgba(255,255,255,0.8); color: #28a745; background-color: #ffffff;">Apply Now</a>
+        {% else %}
+            <a href="{% url 'apply' %}" class="btn btn-light btn-lg px-4" style="border-radius: 25px; font-weight: bold; border-color: rgba(255,255,255,0.8); color: #28a745; background-color: #ffffff;">Start Application</a>
+        {% endif %}
+
+        <!-- Minimal admin login (staff access) -->
+        {% if not user.is_authenticated %}
+            <div class="mt-2">
+                <a href="{% url 'admin_login' %}" class="text-decoration-none" style="font-size: 0.85rem; opacity: 0.9; color: #ffc107;">Admin login</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row align-items-center gx-5 py-4" style="background: #f8f9fa; border-radius: 15px; box-shadow: 0 0 20px rgba(0,0,0,0.05);">
+        <div class="col-md-6">
+            <h2 class="fw-bold" style="color: #28a745;">About TTSET GLOBAL LTD</h2>
+            <p class="mb-4">TTSET GLOBAL LTD connects ambitious students with real internship opportunities in tech and business. We support your growth with hands-on experience, mentorship, and professional development.</p>
+            <ul class="list-unstyled mb-4">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Industry-focused training</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Professional mentorship</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Real project experience</li>
+            </ul>
+            <a href="{% url 'about' %}" class="btn btn-warning btn-lg" style="background-color: #ffc107; border-color: #ffc107;">Learn More & Apply</a>
+        </div>
+      {% load static %}
+
+{% load static %}
+
+<div class="col-md-6 text-center">
+    
+    <div class="image-box">
+        <img src="{% static 'images/miss_nini.jpeg' %}" 
+             alt="About TTSET GLOBAL LTD" 
+             class="img-fluid custom-image">
+    </div>
+
+</div>
+
+
+    </div>
+</div>
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color: #036b0e; font-weight: bold;">Available Internship Domains</h2>
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow card-hover" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body text-center">
+                    <i class="bi bi-code-slash domain-icon" style="font-size: 2rem; color: #ffc107;"></i>
+                    <h5 class="card-title mt-3" style="color: #08be60;">Software Development</h5>
+                    <p class="card-text">Build robust software solutions and applications.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow card-hover" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body text-center">
+                    <i class="bi bi-globe domain-icon" style="font-size: 2rem; color: #ffc107;"></i>
+                    <h5 class="card-title mt-3" style="color:  #08be60;">Web Development</h5>
+                    <p class="card-text">Create dynamic and responsive websites.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow card-hover" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body text-center">
+                    <i class="bi bi-bar-chart domain-icon" style="font-size: 2rem; color: #ffc107;"></i>
+                    <h5 class="card-title mt-3" style="color:  #08be60;">Data Analytics</h5>
+                    <p class="card-text">Analyze data to drive business insights.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow card-hover" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body text-center">
+                    <i class="bi bi-shield-check domain-icon" style="font-size: 2rem; color: #ffc107;"></i>
+                    <h5 class="card-title mt-3" style="color:  #08be60;">Cybersecurity</h5>
+                    <p class="card-text">Protect systems and data from threats.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow card-hover" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body text-center">
+                    <i class="bi bi-palette domain-icon" style="font-size: 2rem; color:  #ffc107"></i>
+                    <h5 class="card-title mt-3" style="color: #08be60">Graphic Design</h5>
+                    <p class="card-text">Design visual content and user interfaces.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow card-hover" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body text-center">
+                    <i class="bi bi-megaphone domain-icon" style="font-size: 2rem; color:   #ffc107;"></i>
+                    <h5 class="card-title mt-3" style="color: #08be60;">Digital Marketing</h5>
+                    <p class="card-text">Promote brands through online channels.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow card-hover" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body text-center">
+                    <i class="bi bi-robot domain-icon" style="font-size: 2rem; color:   #ffc107;"></i>
+                    <h5 class="card-title mt-3" style="color: #08be60;">Artificial Intelligence</h5>
+                    <p class="card-text">Develop AI models and intelligent systems.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 border-0 shadow card-hover" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body text-center">
+                    <i class="bi bi-hdd-network domain-icon" style="font-size: 2rem; color:  #ffc107;"></i>
+                    <h5 class="card-title mt-3" style="color: #08be60;">Networking</h5>
+                    <p class="card-text">Manage and optimize network infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="color: #ffc107; font-weight: bold;">What Our Interns Say</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow testimonial-card" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-person-circle" style="font-size: 3rem; color: #28a745;"></i>
+                    </div>
+                    <p class="card-text">"The internship at TTSET was an incredible learning experience. I gained practical skills and made connections that shaped my career."</p>
+                    <footer class="blockquote-footer">Sarah Johnson, Software Developer</footer>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow testimonial-card" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-person-circle" style="font-size: 3rem; color: #28a745;"></i>
+                    </div>
+                    <p class="card-text">"TTSET provided me with hands-on experience in data analytics. The mentorship was outstanding and helped me grow professionally."</p>
+                    <footer class="blockquote-footer">Michael Chen, Data Analyst</footer>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow testimonial-card" style="border-radius: 15px; box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);">
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-person-circle" style="font-size: 3rem; color: #28a745;"></i>
+                    </div>
+                    <p class="card-text">"Working with TTSET opened my eyes to the world of cybersecurity. I learned so much and felt valued as part of the team."</p>
+                    <footer class="blockquote-footer">Emily Davis, Cybersecurity Specialist</footer>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

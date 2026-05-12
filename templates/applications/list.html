@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Applications</h2>
+<form method="get" class="mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <input type="text" name="search" class="form-control" placeholder="Search by name" value="{{ request.GET.search }}">
+        </div>
+        <div class="col-md-3">
+            <select name="domain" class="form-select">
+                <option value="">All Domains</option>
+                <option value="Software Development">Software Development</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Data Analytics">Data Analytics</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Graphic Design">Graphic Design</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Networking">Networking</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+    </div>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Domain</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.full_name }}</td>
+            <td>{{ app.internship_domain }}</td>
+            <td><span class="badge bg-{% if app.status == 'Approved' %}success{% elif app.status == 'Rejected' %}danger{% else %}warning{% endif %}">{{ app.status }}</span></td>
+            <td>
+                {% if app.status == 'Pending' %}
+                    <a href="{% url 'approve' app.pk %}" class="btn btn-success btn-sm"><i class="bi bi-check-circle"></i> Approve</a>
+                    <a href="{% url 'reject' app.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-x-circle"></i> Reject</a>
+                {% endif %}
+                {# Delete route not enabled yet in urls.py #}
+                
+                
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

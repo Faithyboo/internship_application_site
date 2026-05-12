@@ -1,0 +1,78 @@
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth.forms import AuthenticationForm
+
+from .forms import UserRegisterForm, ProfileUpdateForm
+
+
+def register(request):
+    if request.method == 'POST':
+        form = UserRegisterForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(request, 'Account created successfully!')
+            return redirect('home')
+    else:
+        form = UserRegisterForm()
+
+    return render(request, 'accounts/register.html', {'form': form})
+
+
+def user_login(request):
+    next_url = request.POST.get('next') or request.GET.get('next')
+
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            return redirect(next_url or 'status')
+    else:
+        form = AuthenticationForm()
+
+    return render(request, 'accounts/login.html', {'form': form, 'next': next_url})
+
+
+def user_logout(request):
+    logout(request)
+    return redirect('home')
+
+
+@login_required
+def profile(request):
+    if request.method == 'POST':
+        form = ProfileUpdateForm(request.POST, instance=request.user.profile)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Profile updated successfully!')
+            return redirect('profile')
+    else:
+        form = ProfileUpdateForm(instance=request.user.profile)
+
+    return render(request, 'accounts/profile.html', {'form': form})
+
+
+def admin_login(request):
+    """Custom admin login page.
+
+    This is separate from Django's built-in /admin/.
+    Allows only staff users to proceed.
+    """
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            if user.is_staff:
+                return redirect('dashboard')
+            messages.error(request, 'You are not allowed to access admin dashboard')
+            logout(request)
+        else:
+            messages.error(request, 'Invalid username or password')
+
+    return render(request, 'accounts/admin_login.html')

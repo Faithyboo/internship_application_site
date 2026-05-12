@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f5f7fa, #eef7f1);
+    }
+
+    .profile-card {
+        background: #fff;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, #198754, #28a745);
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+
+    .profile-header h2 {
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .profile-header p {
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    .profile-body {
+        padding: 40px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        border-radius: 12px !important;
+        padding: 12px 15px !important;
+        border: 1px solid #dcdcdc !important;
+        transition: all 0.3s ease;
+        box-shadow: none !important;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #28a745 !important;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.15) !important;
+    }
+
+    .update-btn {
+        background: linear-gradient(135deg, #ffc107, #ffb300);
+        border: none;
+        color: #212529;
+        padding: 14px 35px;
+        border-radius: 50px;
+        font-weight: 700;
+        transition: 0.3s ease;
+    }
+
+    .update-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);
+    }
+
+    .profile-icon {
+        font-size: 4rem;
+        margin-bottom: 15px;
+    }
+
+    .text-danger {
+        font-size: 14px;
+        margin-top: 5px;
+    }
+</style>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="profile-card">
+
+                <!-- Header -->
+                <div class="profile-header">
+
+                    <div class="profile-icon">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+
+                    <h2>Update Profile</h2>
+
+                    <p>
+                        Manage and update your internship profile information
+                    </p>
+
+                </div>
+
+                <!-- Body -->
+                <div class="profile-body">
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        {% for field in form %}
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.errors %}
+                                    <div class="text-danger">
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        <div class="text-center mt-5">
+
+                            <button type="submit" class="update-btn">
+                                Update Profile
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

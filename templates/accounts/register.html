@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f8f9fa, #eef7f1);
+    }
+
+    .application-card {
+        border: none;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        background: #ffffff;
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, #198754, #28a745);
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+
+    .form-header h2 {
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .form-header p {
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    .form-section {
+        padding: 40px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    input,
+    select,
+    textarea {
+        border-radius: 12px !important;
+        padding: 12px 15px !important;
+        border: 1px solid #dcdcdc !important;
+        box-shadow: none !important;
+        transition: all 0.3s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #28a745 !important;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.15) !important;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #ffc107, #ffb300);
+        border: none;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        color: #212529;
+        transition: 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(255, 193, 7, 0.3);
+    }
+
+    .section-title {
+        font-weight: 700;
+        color: #198754;
+        margin-bottom: 25px;
+        border-left: 5px solid #ffc107;
+        padding-left: 12px;
+    }
+
+    .text-danger {
+        font-size: 14px;
+        margin-top: 5px;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="application-card">
+
+                <!-- Header -->
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Register to apply for internships</p>
+                </div>
+
+                <!-- Form -->
+                <div class="form-section">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {% for error in form.non_field_errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <!-- User Info -->
+                        <h4 class="section-title">Account Information</h4>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">{{ form.username.label }}</label>
+                                {{ form.username }}
+                                <div class="text-danger">{{ form.username.errors }}</div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">{{ form.phone_number.label }}</label>
+                                {{ form.phone_number }}
+                                <div class="text-danger">{{ form.phone_number.errors }}</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">{{ form.first_name.label }}</label>
+                                {{ form.first_name }}
+                                <div class="text-danger">{{ form.first_name.errors }}</div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">{{ form.last_name.label }}</label>
+                                {{ form.last_name }}
+                                <div class="text-danger">{{ form.last_name.errors }}</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-4">
+                                <label class="form-label">{{ form.email.label }}</label>
+                                {{ form.email }}
+                                <div class="text-danger">{{ form.email.errors }}</div>
+                            </div>
+                        </div>
+
+                        <!-- Passwords -->
+                        <h4 class="section-title mt-4">Password</h4>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">{{ form.password1.label }}</label>
+                                {{ form.password1 }}
+                                <div class="text-danger">{{ form.password1.errors }}</div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">{{ form.password2.label }}</label>
+                                {{ form.password2 }}
+                                <div class="text-danger">{{ form.password2.errors }}</div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-5">
+                            <button type="submit" class="submit-btn">
+                                Register
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+
+<div class="admin-dashboard">
+    <div class="container-fluid">
+
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="text-center" style="color: #28a745; font-weight: 700; margin-bottom: 10px;">
+                    <i class="bi bi-speedometer2 me-3"></i>Admin Dashboard
+                </h1>
+                <p class="text-center text-muted mb-0">Manage internship applications and track applicant progress</p>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stats-card">
+                    <div class="stats-number">{{ total }}</div>
+                    <div class="stats-label">Total Applications</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card pending">
+                    <div class="stats-number">{{ pending }}</div>
+                    <div class="stats-label">Pending Review</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card approved">
+                    <div class="stats-number">{{ approved }}</div>
+                    <div class="stats-label">Approved</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card rejected">
+                    <div class="stats-number">{{ rejected }}</div>
+                    <div class="stats-label">Rejected</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="applications-table">
+            <h3 class="table-header">
+                <i class="bi bi-list-check me-2"></i>All Applications
+            </h3>
+
+            <!-- Applications List -->
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th><i class="bi bi-person me-1"></i>Applicant</th>
+                            <th><i class="bi bi-mortarboard me-1"></i>Education</th>
+                            <th><i class="bi bi-briefcase me-1"></i>Internship</th>
+                            <th><i class="bi bi-calendar me-1"></i>Duration</th>
+                            <th><i class="bi bi-info-circle me-1"></i>Status</th>
+                            <th><i class="bi bi-gear me-1"></i>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for application in applications %}
+                        <tr>
+                            <td>
+                                <div class="applicant-name">{{ application.full_name }}</div>
+                                <div class="applicant-info">
+                                    <i class="bi bi-envelope me-1"></i>{{ application.user.email }}<br>
+                                    <i class="bi bi-phone me-1"></i>{{ application.user.profile.phone_number }}<br>
+                                    <i class="bi bi-gender-{% if application.gender|lower == 'female' %}female{% else %}male{% endif %} me-1"></i>{{ application.gender }}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="applicant-info">
+                                    <strong>{{ application.school_name }}</strong><br>
+                                    {{ application.level_of_study }} in {{ application.field_of_study }}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="application-details">
+                                    <div class="detail-row">
+                                        <span class="detail-label">Domain:</span>
+                                        <span class="detail-value">{{ application.internship_domain }}</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Applied:</span>
+                                        <span class="detail-value">{{ application.created_at|date:"M d, Y" }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="applicant-info">
+                                    <i class="bi bi-calendar-event me-1"></i>{{ application.start_date|date:"M d, Y" }}<br>
+                                    <i class="bi bi-calendar-check me-1"></i>{{ application.end_date|date:"M d, Y" }}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge status-{{ application.status|lower }}">
+                                    {% if application.status == 'Pending' %}
+                                        <i class="bi bi-clock me-1"></i>
+                                    {% elif application.status == 'Approved' %}
+                                        <i class="bi bi-check-circle me-1"></i>
+                                    {% elif application.status == 'Rejected' %}
+                                        <i class="bi bi-x-circle me-1"></i>
+                                    {% endif %}
+                                    {{ application.status }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if application.status == 'Pending' %}
+                                    <a href="{% url 'approve' application.pk %}" class="btn btn-approve action-btn btn-sm" onclick="return confirm('Are you sure you want to approve this application?')">
+                                        <i class="bi bi-check-circle me-1"></i>Approve
+                                    </a>
+                                    <a href="{% url 'reject' application.pk %}" class="btn btn-reject action-btn btn-sm" onclick="return confirm('Are you sure you want to reject this application?')">
+                                        <i class="bi bi-x-circle me-1"></i>Reject
+                                    </a>
+                                {% endif %}
+                                <button class="btn btn-view action-btn btn-sm" onclick="toggleDetails({{ application.pk }})">
+                                    <i class="bi bi-eye me-1"></i>Details
+                                </button>
+                            </td>
+                        </tr>
+                        <tr id="details-{{ application.pk }}" style="display: none;">
+                            <td colspan="6" style="background: #f8f9fa; padding: 20px;">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-file-earmark-text me-2"></i>Application Details</h6>
+                                        <p><strong>Reason for Applying:</strong><br>{{ application.reason_for_applying }}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6><i class="bi bi-file-earmark me-2"></i>Documents</h6>
+                                        <p>
+                                            <a href="{{ application.cv.url }}" target="_blank" class="btn btn-outline-primary btn-sm me-2">
+                                                <i class="bi bi-file-earmark-person me-1"></i>View CV
+                                            </a>
+                                            <a href="{{ application.recommendation_letter.url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                                <i class="bi bi-file-earmark-text me-1"></i>View Recommendation
+                                            </a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="no-applications">
+                                <i class="bi bi-inbox display-4 text-muted mb-3"></i>
+                                <h4>No Applications Yet</h4>
+                                <p>Applications will appear here once interns submit their forms.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleDetails(id) {
+    const detailsRow = document.getElementById('details-' + id);
+    if (detailsRow.style.display === 'none') {
+        detailsRow.style.display = 'table-row';
+    } else {
+        detailsRow.style.display = 'none';
+    }
+}
+</script>
+
+                    </div>
+
+                    <h2>Update Profile</h2>
+
+                    <p>
+                        Manage and update your internship profile information
+                    </p>
+
+                </div>
+
+                <!-- Body -->
+                <div class="profile-body">
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        {% for field in form %}
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.errors %}
+                                    <div class="text-danger">
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        <div class="text-center mt-5">
+
+                            <button type="submit" class="update-btn">
+                                Update Profile
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card col-11 col-md-7 col-lg-5">
+        <div class="auth-card-header">
+            <h2>Welcome Back</h2>
+            <p>Login to your internship portal and continue your journey.</p>
+        </div>
+        <div class="auth-card-body">
+            <form method="post">
+                {% csrf_token %}
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <div class="text-center auth-footer-link mt-3">
+                <span>New to TTSET?</span>
+                <a href="{% url 'register' %}">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
