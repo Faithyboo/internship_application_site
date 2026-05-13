@@ -18,11 +18,18 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views.generic import TemplateView
 
 def home(request):
+    # Default landing page should be the intern home page.
+    # Admin/staff users should not see the intern home page.
+    if request.user.is_authenticated and request.user.is_staff:
+        return redirect('dashboard')
     return render(request, 'home.html')
+
+
+
 
 urlpatterns = [
     path('', home, name='home'),

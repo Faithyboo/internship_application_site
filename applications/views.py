@@ -12,6 +12,11 @@ from .forms import ApplicationForm
 # =========================
 @login_required
 def apply(request):
+    # Prevent staff/admin accounts from applying as students
+    if request.user.is_staff:
+        messages.error(request, 'Admin accounts cannot apply for internships.')
+        return redirect('dashboard')
+
 
     if hasattr(request.user, 'application'):
         return redirect('status')
